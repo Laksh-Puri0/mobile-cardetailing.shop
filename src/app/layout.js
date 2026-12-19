@@ -1,0 +1,182 @@
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/react";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const SITE_URL = "https://mobile-cardetailing.shop";
+
+export const metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default:
+      "Royal Touch Auto Detailing | Interior & Exterior Car Detailing in Toronto",
+    template: "%s | Royal Touch Auto Detailing",
+  },
+  description:
+    "Premium interior and exterior car detailing in Toronto & GTA. Deep interior clean, paint-safe exterior wash, protection, and showroom gloss. Mobile & in-shop appointments. Book online.",
+  keywords: [
+    "auto detailing Toronto",
+    "car detailing Toronto",
+    "interior detailing Toronto",
+    "exterior detailing Toronto",
+    "mobile detailing Toronto",
+    "car wash Toronto",
+    "auto spa Toronto",
+    "auto detailing GTA",
+    "ceramic wax Toronto",
+    "Royal Touch Auto Detailing",
+  ],
+  applicationName: "Royal Touch Auto Detailing",
+  authors: [{ name: "Royal Touch Auto Detailing" }],
+  creator: "Royal Touch Auto Detailing",
+  publisher: "Royal Touch Auto Detailing",
+  openGraph: {
+    title:
+      "Royal Touch Auto Detailing | Interior & Exterior Car Detailing in Toronto",
+    description:
+      "Showroom-level shine with premium interior & exterior detailing. Serving Toronto & the GTA. Book your detailing session today.",
+    url: SITE_URL,
+    siteName: "Royal Touch Auto Detailing",
+    images: [
+      {
+        url: "/Images/detailing1.jpg", // replace with your best 1200x630 image
+        alt: "Royal Touch Auto Detailing — Toronto",
+      },
+    ],
+    locale: "en_CA",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Royal Touch Auto Detailing | Toronto Interior & Exterior Car Detailing",
+    description:
+      "Premium car detailing in Toronto & GTA. Deep clean, polish and long-lasting protection. Book online today.",
+    images: ["/Images/detailing1.jpg"],
+    creator: "@royal_touch.auto.detailing",
+  },
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  icons: {
+    icon: "/favicon/favicon.ico",
+    shortcut: "/favicon/favicon.ico",
+    apple: "/favicon/apple-touch-icon.png",
+  },
+  category: "Automotive",
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
+    { color: "#ffffff" },
+  ],
+};
+
+export default function RootLayout({ children }) {
+  const orgJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AutoWash",
+    name: "Royal Touch Auto Detailing",
+    url: SITE_URL,
+    image: `${SITE_URL}/Images/detailing1.jpg`,
+    areaServed: ["Toronto", "GTA", "Ontario"],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Toronto",
+      addressRegion: "ON",
+      addressCountry: "CA",
+    },
+    sameAs: [
+      "https://www.instagram.com/royal_touch.auto.detailing/",
+      "https://www.facebook.com/profile.php?id=61563899468930",
+      "https://www.tiktok.com/@smma_lakshpuri",
+    ],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "09:00",
+        closes: "18:00",
+      },
+    ],
+    priceRange: "$$",
+  };
+
+  const webSiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Royal Touch Auto Detailing",
+    url: SITE_URL,
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: `${SITE_URL}/#booking`,
+      result: {
+        "@type": "Reservation",
+        name: "Detailing Appointment",
+      },
+    },
+  };
+
+  return (
+    <html lang="en-CA">
+      <head>
+        {/* Performance: preconnect to third-party origins used across the site */}
+        <link
+          rel="preconnect"
+          href="https://assets.calendly.com"
+          crossOrigin=""
+        />
+        <link rel="preconnect" href="https://calendly.com" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://assets.calendly.com" />
+        <link rel="dns-prefetch" href="https://calendly.com" />
+        {/* JSON-LD: Local Business + WebSite */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
+        />
+      </head>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        {children}
+        {/* Vercel Insights and Analytics */}
+        <SpeedInsights />
+        <Analytics />
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,113 @@
+"use client";
+
+import React, { useCallback } from "react";
+import Link from "next/link";
+import { Facebook, Instagram } from "lucide-react";
+import { SiTiktok } from "react-icons/si";
+
+/**
+ * Footer — Royal Touch Auto Detailing
+ * Light (white) theme with red accents
+ * - Crisp contrast on white
+ * - Smooth in-page scroll
+ * - Fully responsive
+ */
+
+export default function Footer() {
+  // Smooth in-page scrolling
+  const scrollTo = useCallback((id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+
+  const year = new Date().getFullYear();
+
+  const links = [
+    { label: "Services", id: "services" },
+    { label: "Gallery", id: "gallery" },
+  ];
+
+  const legalLinks = [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  ];
+
+  return (
+    <footer className="relative overflow-hidden bg-white text-slate-600">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-red-100 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-rose-100 blur-3xl"
+      />
+
+      <div className="relative">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <h3 className="text-2xl font-extrabold tracking-tight text-slate-900">
+                Royal <span className="text-red-600">Touch</span> Auto Detailing
+              </h3>
+              <p className="mt-3 max-w-sm text-sm text-slate-600">
+                Premium Interior & Exterior Detailing. Showroom Level Shine Everywhere.
+              </p>
+
+            </div>
+
+            <nav className="md:col-span-3">
+              <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-900">
+                Quick Links
+              </h4>
+              <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-1">
+                {links.map((l) => (
+                  <li key={l.label}>
+                    <button
+                      onClick={() => scrollTo(l.id)}
+                      className="rounded text-left text-sm text-slate-600 transition hover:text-red-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+                    >
+                      {l.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="md:col-span-3">
+              <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-900">
+                Legal
+              </h4>
+              <ul className="mt-4 space-y-2">
+                {legalLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-slate-600 transition hover:text-red-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p className="mt-4 text-sm text-slate-600">Mon–Sat</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="h-px w-full bg-red-100" />
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center text-center -justify-between gap-3 text-xs text-slate-500 sm:flex-row sm:text-sm">
+          <p classname="text-center">
+            © {year} Royal Touch Auto Detailing. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
