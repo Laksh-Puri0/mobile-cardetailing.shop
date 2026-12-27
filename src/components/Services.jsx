@@ -90,7 +90,7 @@ export default function Services() {
       {
         title: "Royal Premium Interior + Exterior Detail",
         priceOld: "$280",
-        priceNew: "$230",
+        priceNew: "$260",
         time: "Estimated Time: 3 Hours",
         description:
           "Complete signature package interior deep clean + exterior deep restoration for a showroom-level refresh.",
@@ -108,7 +108,7 @@ export default function Services() {
       {
         title: "Royal Premium Interior Detail",
         priceOld: "$220",
-        priceNew: "$180",
+        priceNew: "$200",
         time: "Estimated Time: 2 Hours",
         description:
           "Cabin restoration with precision cleaning, odor reduction, and conditioning for a like-new feel.",
